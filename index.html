@@ -1,1 +1,1894 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olusola Ogunsola | Data Center Technician Portfolio</title>
+  <meta name="description" content="Bilingual animated portfolio website for Olusola Ogunsola, Data Center Technician, IT Support Specialist, and Digital Analyst." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #070812;
+      --bg-1: #0b1020;
+      --bg-2: #111633;
+      --surface: rgba(15, 20, 42, 0.62);
+      --surface-strong: rgba(20, 24, 52, 0.82);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #b5bdd3;
+      --indigo: #6c63ff;
+      --pink: #ff4fd8;
+      --cyan: #38d9ff;
+      --amber: #ffbe3d;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max-width: 1200px;
+      --nav-h: 78px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(108,99,255,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,79,216,0.12), transparent 24%),
+        radial-gradient(circle at bottom center, rgba(56,217,255,0.14), transparent 30%),
+        linear-gradient(135deg, var(--bg-0), var(--bg-1) 40%, #05070f 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+      min-height: 100vh;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 52px 52px;
+      opacity: 0.08;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 100%);
+      z-index: 0;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.08;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    }
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(6,7,18,0.98), rgba(10,11,24,1));
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-box {
+      width: min(460px, 82vw);
+      text-align: center;
+    }
+
+    .loader-initials {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      letter-spacing: 0.1em;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--pink), var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: pulseGlow 1.5s ease-in-out infinite;
+    }
+
+    .loader-label {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .loader-bar {
+      position: relative;
+      margin-top: 1.4rem;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .loader-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--pink), var(--amber));
+      animation: loadProgress 1.9s ease forwards;
+      box-shadow: 0 0 22px rgba(255, 79, 216, 0.45);
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-dot {
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #ffffff 0%, var(--pink) 55%, rgba(255,79,216,0.45) 100%);
+      box-shadow: 0 0 22px rgba(255,79,216,0.85), 0 0 32px rgba(56,217,255,0.45);
+    }
+
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,0.32);
+      box-shadow: 0 0 30px rgba(108,99,255,0.35);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, transform 0.18s ease;
+    }
+
+    .cursor-ring.active {
+      width: 56px;
+      height: 56px;
+      border-color: rgba(56,217,255,0.7);
+    }
+
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.04);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--indigo), var(--pink), var(--cyan));
+      border: 2px solid rgba(11, 16, 32, 0.85);
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .navbar-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      transform: translateY(-140%);
+      opacity: 0;
+      animation: navbarDrop 1s cubic-bezier(.2,.7,.2,1) 0.45s forwards;
+      padding: 0 16px;
+    }
+
+    .navbar {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: rgba(13, 17, 35, 0.52);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(108,99,255,0.22), rgba(255,79,216,0.22));
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+    }
+
+    .logo-name {
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a,
+    .lang-btn {
+      position: relative;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.25s ease;
+      background: none;
+      border: 0;
+      cursor: none;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .nav-links a::after,
+    .lang-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--amber));
+      transition: transform 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active,
+    .lang-btn:hover,
+    .lang-btn.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after,
+    .lang-btn:hover::after,
+    .lang-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 18px;
+      border-left: 1px solid rgba(255,255,255,0.12);
+    }
+
+    main {
+      padding-top: calc(var(--nav-h) + 58px);
+      padding-bottom: 70px;
+    }
+
+    section {
+      position: relative;
+      padding: 42px 0;
+      scroll-margin-top: 110px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      align-items: center;
+      padding-top: 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17,22,51,0.72), rgba(9,12,24,0.62));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .hero-copy {
+      padding: clamp(24px, 5vw, 42px);
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(90deg, rgba(255,79,216,0.14), rgba(56,217,255,0.12));
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.04);
+    }
+
+    .availability-pill .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(255,190,61,0.9);
+      animation: pulseDot 1.5s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      margin-top: 22px;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .hero h1 {
+      margin-top: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(90deg, #ffffff 0%, #dfe4ff 35%, #93eeff 60%, #ff85e7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-role {
+      margin-top: 18px;
+      font-size: clamp(1.05rem, 2vw, 1.5rem);
+      line-height: 1.5;
+      color: #dce6ff;
+    }
+
+    .hero-role strong {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .hero-desc {
+      margin-top: 20px;
+      max-width: 680px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .hero-cta {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 172px;
+      padding: 15px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+      cursor: none;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(108,99,255,0.24), rgba(255,79,216,0.18));
+      box-shadow: 0 18px 40px rgba(108,99,255,0.28);
+    }
+
+    .btn.secondary {
+      background: linear-gradient(135deg, rgba(56,217,255,0.18), rgba(255,190,61,0.14));
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.22);
+      box-shadow: 0 18px 42px rgba(255,79,216,0.18);
+    }
+
+    .hero-meta {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mini-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: #d7ddf1;
+      font-size: 0.93rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 18px;
+    }
+
+    .photo-card {
+      position: relative;
+      padding: 18px;
+      overflow: hidden;
+      min-height: 620px;
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto auto -20%;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,79,216,0.38), transparent 70%);
+      filter: blur(12px);
+    }
+
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -18% -12% auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(56,217,255,0.28), transparent 68%);
+      filter: blur(16px);
+    }
+
+    .photo-shell {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      min-height: 584px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      box-shadow: inset 0 0 30px rgba(255,255,255,0.04);
+    }
+
+    .photo-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transform: scale(1.02);
+      filter: saturate(1.02) contrast(1.03);
+    }
+
+    .photo-badge {
+      position: absolute;
+      z-index: 3;
+      left: 28px;
+      bottom: 26px;
+      right: 28px;
+      display: grid;
+      gap: 10px;
+      padding: 18px 18px;
+      border-radius: 20px;
+      background: rgba(7, 10, 22, 0.68);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+    }
+
+    .photo-badge-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .photo-badge-text {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .stat-strip {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+    }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1;
+    }
+
+    .stat-label {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .section-tag {
+      font-size: 0.86rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--pink);
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .section-subtext {
+      max-width: 640px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .info-card,
+    .skill-card,
+    .cert-card,
+    .timeline-card,
+    .education-card,
+    .contact-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(18, 22, 48, 0.74), rgba(10, 12, 25, 0.7));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before,
+    .skill-card::before,
+    .cert-card::before,
+    .timeline-card::before,
+    .education-card::before,
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -50px -50px auto;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(108,99,255,0.14), transparent 72%);
+      pointer-events: none;
+    }
+
+    .info-title,
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .info-list,
+    .card-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .about-profile {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    .profile-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(15,20,42,0.76), rgba(7,10,22,0.76));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow);
+    }
+
+    .profile-text {
+      margin-top: 16px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 1.02rem;
+    }
+
+    .fit-points {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .fit-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .fit-point i {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      box-shadow: 0 0 14px rgba(56,217,255,0.45);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .skills-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .skill-group {
+      display: grid;
+      gap: 16px;
+    }
+
+    .skill-row {
+      display: grid;
+      gap: 9px;
+    }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: #dfe5fb;
+      font-size: 0.97rem;
+    }
+
+    .skill-bar {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--pink), var(--amber));
+      box-shadow: 0 0 24px rgba(108,99,255,0.28);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    .skill-row.revealed .skill-fill {
+      animation: growBar 1.3s cubic-bezier(.18,.8,.28,1) forwards;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: #dce4f7;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-card {
+      padding-left: 28px;
+    }
+
+    .timeline-card::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 34px;
+      bottom: -18px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(56,217,255,0.55), rgba(255,79,216,0.15), transparent);
+    }
+
+    .timeline-card:last-child::after {
+      display: none;
+    }
+
+    .timeline-card .node {
+      position: absolute;
+      left: 0;
+      top: 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      box-shadow: 0 0 18px rgba(255,79,216,0.35);
+      border: 4px solid rgba(7,10,22,0.92);
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: start;
+    }
+
+    .job-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.18rem;
+      line-height: 1.35;
+    }
+
+    .job-company {
+      margin-top: 6px;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .job-meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .job-points {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .job-points li {
+      list-style: none;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .job-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.76em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--pink));
+      box-shadow: 0 0 10px rgba(255,190,61,0.45);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .education-card .period,
+    .cert-card .period {
+      margin-top: 8px;
+      color: var(--cyan);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .contact-card a {
+      color: #ecf0ff;
+      text-decoration: none;
+    }
+
+    .contact-links {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      word-break: break-word;
+    }
+
+    .icon-wrap {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .market-note {
+      margin-top: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .footer {
+      padding-top: 10px;
+      text-align: center;
+      color: rgba(220,228,248,0.7);
+      font-size: 0.95rem;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes loadProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255,79,216,0.18)); }
+      50% { filter: drop-shadow(0 0 18px rgba(56,217,255,0.26)); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.75; }
+    }
+
+    @keyframes navbarDrop {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(var(--scale, 1)); }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .about-profile,
+      .skills-grid,
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card {
+        min-height: auto;
+      }
+
+      .photo-shell {
+        min-height: 500px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      body {
+        cursor: auto;
+      }
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+
+      .navbar {
+        height: auto;
+        padding: 16px 18px;
+        border-radius: 28px;
+        align-items: flex-start;
+      }
+
+      .nav-group {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        justify-content: flex-end;
+      }
+
+      main {
+        padding-top: 134px;
+      }
+
+      .stat-strip,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 13vw, 4.6rem);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(calc(100% - 20px), var(--max-width));
+      }
+
+      section {
+        padding: 32px 0;
+      }
+
+      .hero-copy,
+      .profile-card,
+      .skill-card,
+      .timeline-card,
+      .education-card,
+      .cert-card,
+      .contact-card,
+      .info-card {
+        padding: 20px;
+      }
+
+      .photo-card,
+      .hero-visual {
+        padding: 10px;
+      }
+
+      .photo-shell {
+        min-height: 420px;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .lang-switch {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+  </style>
+</head>
+<body class="no-scroll">
+  <canvas id="particle-canvas"></canvas>
+  <div class="noise"></div>
+
+  <div id="loader" aria-hidden="true">
+    <div class="loader-box">
+      <div class="loader-initials">OO</div>
+      <div class="loader-label">Loading Portfolio</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <div class="page" id="top">
+    <div class="navbar-wrap">
+      <nav class="navbar">
+        <a class="logo" href="#top" data-hover>
+          <span class="logo-mark">OO</span>
+          <span class="logo-name">Olusola Ogunsola</span>
+        </a>
+        <div class="nav-group">
+          <ul class="nav-links">
+            <li><a href="#about" data-nav="about" data-i18n="nav_about">About</a></li>
+            <li><a href="#skills" data-nav="skills" data-i18n="nav_skills">Skills</a></li>
+            <li><a href="#experience" data-nav="experience" data-i18n="nav_experience">Experience</a></li>
+            <li><a href="#education" data-nav="education" data-i18n="nav_education">Education</a></li>
+            <li><a href="#contact" data-nav="contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang-btn="en">EN</button>
+            <button class="lang-btn" data-lang-btn="de">DE</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy glass-card" data-reveal>
+            <div class="availability-pill">
+              <span class="dot"></span>
+              <span data-i18n="availability">Available from May 2026</span>
+            </div>
+            <div class="eyebrow" data-i18n="hero_eyebrow">Data Center Technician • IT Support • Digital Analytics</div>
+            <h1>
+              <span data-i18n="hero_name_line1">Olusola</span><br />
+              <span class="gradient" data-i18n="hero_name_line2">Ogunsola</span>
+            </h1>
+            <div class="hero-role" data-i18n="hero_role">
+              Data Center Technician, IT Support Specialist, and Digital Analyst with a structured, reliable, and operations-focused profile for the DACH market.
+            </div>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Data-driven professional with strong analytics experience and growing specialization in data center operations, technical troubleshooting, infrastructure support, and process excellence. I bring hands-on exposure to server environments, networking fundamentals, Linux systems, structured documentation, and cross-functional support with a clear focus on operational reliability and high service quality.
+            </p>
+            <div class="hero-cta">
+              <a class="btn primary" href="#contact" data-hover>
+                <span>✦</span>
+                <span data-i18n="btn_contact">Contact Me</span>
+              </a>
+              <a class="btn secondary" href="mailto:solastock@gmail.com" data-hover>
+                <span>↗</span>
+                <span data-i18n="btn_email">Send Email</span>
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span class="mini-chip" data-i18n="chip_relocate">Willing to Relocate</span>
+              <span class="mini-chip" data-i18n="chip_shift">Flexible for Shift Work</span>
+              <span class="mini-chip" data-i18n="chip_lang">English Native • German B1/B2</span>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-card" data-reveal>
+                <div class="stat-value">90%</div>
+                <div class="stat-label" data-i18n="stat_1">IT support tickets resolved within 24 hours</div>
+              </div>
+              <div class="stat-card" data-reveal>
+                <div class="stat-value">44%</div>
+                <div class="stat-label" data-i18n="stat_2">Faster ticket resolution through optimized workflows</div>
+              </div>
+              <div class="stat-card" data-reveal>
+                <div class="stat-value">15%</div>
+                <div class="stat-label" data-i18n="stat_3">Conversion improvement driven by analytics insight</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal>
+            <div class="photo-card glass-card">
+              <div class="photo-shell">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAL0CAIAAACgYc7HAAEAAElEQVR4nOz9W6xl13UnhL6+59lr7Tn3nE6fTk+SNEVAJEiKJLFsybYsS7IsW7YlWf5SRjZSQjYdJH4MZH2JEwM20g8kSMgk2fHQQ9hOAgxmOEiULduWbMmyJEWKJEmRInXq1OlM593bfXtHf3xF8+y9m3vP2Wfv9/4h0MRzj7XW2muttdY+e6211loiQZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkaStmib4DSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZK0S0bxJkmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSpK0QxZskSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZK2QhRvkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkrRFEhFBRL4Qke+JiI+IiJ+PiN0Q8c4v7B0i8jvXv6/kP7N/GhER3xGR3xORERFRF7g4IiIiIiJyw3+Hx7v5F13Hr0fPZb0UEfGPfMsXvzwRERHxw14bR//an+L66w+26+/3r/GR9jWv4stPf36uv/5gv/34G7/wr5/6lKd9778kS+tF8SYpVVdVVX1bRH4hIr8jIn6eiLySq3npl3zT7/7TJwSIiEQmQAAJEcAAgGYKQAAIij4iYgAAIgKAAoAiwI0QEQBAVVXVFQAgxAARAUVEbqIoE4koIIgAEQBERFAAABANABEEkL9GVT3f7SUiIiI9teP5xyLivp9eu4h8D0EQQQCgKgAAg8hNAQBwc1VFQET6R2cfxbVy7xy7gIIQQBRpGQFgpk1EqgAAojBDUFVAAQQQEEEU3Hp8BwDVf2sYFiEhPn7Euz+/YN4yt0fWc/W1WueL+r7/PxDCw5/vh3/9r+w7P3Lxt3z+y4rIf/2f+gM/sJv/9hW/+6/efv7wq3/y8c/sbJKSsH5Pcba82v5ct7v+7+9R1WPD7m8iIiKCkBKJAAIBRFVFBBFAxBYBpQw4oqkAojcAAgQVEVVEQUBUVVVEAQQAzCgIiLrvIYqIkIjcICLUEBFRQQQURARV1bXzM1VVNd5Xfu0fzk4+Qp0Po3rhuP7+Pn6HiM9F5D8QkW9/iv8iIvd84qN/6gf/ztd9jv+6A+LbiIhIIoIYiIqIiMggAgAgiAggIqIiIAoQAQAAEhAAzBAQFQDQm5s+da0V0YTdDu5jeOQV1w+Fi8i/IL+qqlr5+tWv/KtveNfA+6+V1QvD7n9/Xe66v7G/P6yvv4aIn+Tqq0/80l84eXeblB2VpUBQzk2hKxFBAEAQjQgCgACgQBAAEIhINxFZzfv/q2/5gfeP6w8HAE5VRUEQwIwIICKqkiAgQCAE1H32J5C/8wlnJx8BRJGHc3T17yNyuogAQAAiInI7Ozv95a/+L//+F//tv3/kQ3/oR3/7j33v3/fJ3czRvwQiIiIiAoiIqAAEIAQAkQAA4Aa6oXo0M4QAAAgAoAATAAAQFBG5j6eYxVdTb7+6Z1/cM6/C3zqoqiqAsuNl9lPdw1Ncv9WvD93X/7KIiPjogCd99pv+8R8bMXn7SvnnYyWGm1jpCzvN7+PffecXN7Q/ravV2Be0/0BEy7+3U8e/d+1Tl1eE/w0R7+fqa3e8DgANQJ8sy74nIoIiIqAoAgAIIiKqqj/Lfgo2M9BMNRH/TkROERHZ4U75+kWEJwhVUdAxGAGwDSt/WrhfRcR9fP0vP/edb37zo7/6V37973/dV/zMx/3+sNwnLyJyvV6fP/vxz3/1n/6xH39vu1w6X/X9c7nfy8vL3/zN3/S8n+Ebb3zjB3/wy0Tkve9978WLF0Tk7OwM3/O3AABwABAnJqumN5lcnPOh9z15PwwAQAGUj/p5vXsb3xMRgHATkQFACSEiEkQxP+vB4zADqM/f2+/nf+Rb+nM8vP4BRxG5A5R53vecvSei7d8PAOgHgjA1g4+GOBeVYd/nPve5T33qUx/5yEd+7md+5sjv87PPfvb5z3/+p3/6p/7qL/6iv/0bfvEXfuEX3/ch9v06ABEQmDlBQAAQxQQBAJQiiLrv6RogMzYz9cwQgR9iW0XBl76tP0u+fml/+4CoZ4h47pP6vxCRm6K/t1NV0fN4w9kR8egXv/jRRz/60R/6oR/66Ec/+qM/+qNf/uVf/sAHPvDqq6+O/T6/8iu/8iu/8it//dd//bWvfW3pe3zNNddE8ttvf/vf/t1f+ZVf+dVf/ZWf+Vmf9Vkf9Vs/9VOf/OQnP/mJP2d//0/vXv/9v/93/u7f+e3f9m3f5m2vvvrqmW+OgILQgAAAcwfA3AkwU9+xmWqitv+ciLSKyEMnFvd6ZCXM3JMu/6j6/fW/+h3f/v1vf/tb3/rW17/+9a997Wt/8id/8jM/8zP/8A//8LWvfW3l8f6YvBi7Hd7Bf7UFBvzWX/3Vl7/8n/7TZ3zGZ3zGJ3zCJ3ziJ37iJ37iJ77iK77iK77iK/7iL/7in/7pn/7pn/7pn/7pn/7pn/7pn/7pn/7pn/7pn/7pn/7pn/7p/welwA4t55P7GgAAAABJRU5ErkJggg==" alt="Portrait of Olusola Ogunsola" />
+              </div>
+              <div class="photo-badge">
+                <div class="photo-badge-title" data-i18n="photo_badge_title">Structured. Reliable. Technically Curious.</div>
+                <div class="photo-badge-text" data-i18n="photo_badge_text">A professional profile designed to appeal to DACH employers seeking dependable infrastructure support, process discipline, and strong operational ownership.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="section-tag" data-i18n="about_tag">Professional Profile</div>
+              <h2 data-i18n="about_title">A profile aligned with the DACH market</h2>
+            </div>
+            <p class="section-subtext" data-i18n="about_subtext">Combining analytics discipline, technical support experience, infrastructure exposure, and documented process thinking for reliable operations and service delivery.</p>
+          </div>
+
+          <div class="about-profile">
+            <div class="profile-card" data-reveal>
+              <div class="card-title" data-i18n="summary_title">Professional Summary</div>
+              <p class="profile-text" data-i18n="summary_text">Data-driven professional with a strong background in analytics and a growing specialization in data center operations. Skilled in troubleshooting technical systems, managing structured workflows, and ensuring operational accuracy. Bringing hands-on knowledge of server environments, networking fundamentals, Linux systems, and process documentation, with a proven ability to analyze data, optimize workflows, and support high-performance infrastructure standards.</p>
+              <div class="fit-points">
+                <div class="fit-point"><i></i><span data-i18n="fit_1">Strong operational discipline, clear documentation habits, and quality-minded execution.</span></div>
+                <div class="fit-point"><i></i><span data-i18n="fit_2">Experience across IT support, analytics, and multi-system coordination in structured environments.</span></div>
+                <div class="fit-point"><i></i><span data-i18n="fit_3">Prepared for relocation, flexible work models, and shift-based technical operations.</span></div>
+              </div>
+            </div>
+            <div class="profile-card" data-reveal>
+              <div class="card-title" data-i18n="market_fit_title">Why this resonates in DACH</div>
+              <div class="fit-points">
+                <div class="fit-point"><i></i><span data-i18n="market_fit_1">Clear focus on reliability, process compliance, and operational excellence.</span></div>
+                <div class="fit-point"><i></i><span data-i18n="market_fit_2">Bilingual presentation for English-speaking and German-speaking recruiting contexts.</span></div>
+                <div class="fit-point"><i></i><span data-i18n="market_fit_3">Evidence-based results with measurable support and analytics outcomes.</span></div>
+                <div class="fit-point"><i></i><span data-i18n="market_fit_4">Professional tone suited for technical, logistics, infrastructure, and operations teams.</span></div>
+              </div>
+              <p class="market-note" data-i18n="market_note">This portfolio positions Olusola as a dependable, detail-oriented candidate who can contribute to structured technical operations while continuing to grow into data center and infrastructure-focused roles.</p>
+            </div>
+          </div>
+
+          <div class="about-grid" style="margin-top:18px;">
+            <div class="info-card" data-reveal>
+              <div class="info-title" data-i18n="info_contact_title">Contact</div>
+              <div class="info-list">
+                <div>+49 15257103933</div>
+                <div><a href="mailto:solastock@gmail.com">solastock@gmail.com</a></div>
+                <div data-i18n="country">Germany</div>
+              </div>
+            </div>
+            <div class="info-card" data-reveal>
+              <div class="info-title" data-i18n="info_lang_title">Languages</div>
+              <div class="info-list">
+                <div data-i18n="lang_en">English, Native/Fluent</div>
+                <div data-i18n="lang_de">German, B1/B2</div>
+              </div>
+            </div>
+            <div class="info-card" data-reveal>
+              <div class="info-title" data-i18n="info_availability_title">Availability</div>
+              <div class="info-list">
+                <div data-i18n="availability">Available from May 2026</div>
+                <div data-i18n="availability_2">Willing to Relocate and Flexible</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="section-tag" data-i18n="skills_tag">Capabilities</div>
+              <h2 data-i18n="skills_title">Technical skills, tools, and strengths</h2>
+            </div>
+            <p class="section-subtext" data-i18n="skills_subtext">A practical blend of infrastructure basics, troubleshooting capability, systems exposure, documentation habits, and analytical thinking.</p>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card" data-reveal>
+              <div class="card-title" data-i18n="skills_core_title">Technical Skills</div>
+              <div class="skills-stack" style="margin-top:20px;">
+                <div class="skill-group">
+                  <div class="skill-row" data-value="92">
+                    <div class="skill-label"><span data-i18n="skill_1">Hardware and Infrastructure</span><span>92%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="--scale:0.92"></div></div>
+                  </div>
+                  <div class="skill-row" data-value="88">
+                    <div class="skill-label"><span data-i18n="skill_2">Networking and Operating Systems</span><span>88%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="--scale:0.88"></div></div>
+                  </div>
+                  <div class="skill-row" data-value="94">
+                    <div class="skill-label"><span data-i18n="skill_3">Troubleshooting and Support</span><span>94%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="--scale:0.94"></div></div>
+                  </div>
+                  <div class="skill-row" data-value="86">
+                    <div class="skill-label"><span data-i18n="skill_4">Tools and Monitoring Systems</span><span>86%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="--scale:0.86"></div></div>
+                  </div>
+                  <div class="skill-row" data-value="90">
+                    <div class="skill-label"><span data-i18n="skill_5">Process and Compliance</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="--scale:0.90"></div></div>
+                  </div>
+                  <div class="skill-row" data-value="74">
+                    <div class="skill-label"><span data-i18n="skill_6">HTML and Python</span><span>74%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="--scale:0.74"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skills-stack">
+              <div class="skill-card" data-reveal>
+                <div class="card-title" data-i18n="tools_title">Core Tools</div>
+                <div class="tags">
+                  <span class="tag">Jira</span>
+                  <span class="tag">R</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">Docker</span>
+                  <span class="tag">Windows Server</span>
+                  <span class="tag">Linux</span>
+                  <span class="tag">Power BI</span>
+                  <span class="tag">SQL Server</span>
+                  <span class="tag">Microsoft Azure</span>
+                  <span class="tag">MS Office</span>
+                  <span class="tag">Claude</span>
+                  <span class="tag" data-i18n="tool_hand">Hardware Tools Handling</span>
+                </div>
+              </div>
+              <div class="skill-card" data-reveal>
+                <div class="card-title" data-i18n="strengths_title">Core Strengths</div>
+                <div class="tags">
+                  <span class="tag" data-i18n="strength_1">Team Coordination</span>
+                  <span class="tag" data-i18n="strength_2">Clear Communication</span>
+                  <span class="tag" data-i18n="strength_3">Attention to Detail</span>
+                  <span class="tag" data-i18n="strength_4">Ability to Work Shifts</span>
+                  <span class="tag" data-i18n="strength_5">Process Documentation</span>
+                  <span class="tag" data-i18n="strength_6">Curious and Fast Learner</span>
+                </div>
+              </div>
+              <div class="cert-card" data-reveal>
+                <div class="card-title" data-i18n="cert_title">Certifications</div>
+                <div class="card-list">
+                  <div data-i18n="cert_1">IT Support Professional</div>
+                  <div data-i18n="cert_2">Cisco Technician Support</div>
+                  <div data-i18n="cert_3">Technical Support</div>
+                  <div data-i18n="cert_4">Networking and Troubleshooting</div>
+                  <div data-i18n="cert_5">Ticketing System, Jira and related tools</div>
+                  <div data-i18n="cert_6">Google Cloud Cybersecurity</div>
+                  <div data-i18n="cert_7">System Administration</div>
+                  <div data-i18n="cert_8">Advanced Google Analytics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="section-tag" data-i18n="exp_tag">Experience</div>
+              <h2 data-i18n="exp_title">Professional experience and proven results</h2>
+            </div>
+            <p class="section-subtext" data-i18n="exp_subtext">Experience spanning IT support, analytics, digital operations, and structured coordination across remote and on-site contexts.</p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-card" data-reveal>
+              <span class="node"></span>
+              <div class="job-top">
+                <div>
+                  <div class="job-title" data-i18n="job1_title">Audio-Visual Coordinator / IT Support Specialist</div>
+                  <div class="job-company">RCCG Living Faith</div>
+                </div>
+                <div class="job-meta" data-i18n="job1_meta">May 2019 to Present, Germany and USA, Remote</div>
+              </div>
+              <ul class="job-points">
+                <li data-i18n="job1_p1">Resolved 90 percent of IT support tickets within 24 hours, ensuring strong system availability and user satisfaction.</li>
+                <li data-i18n="job1_p2">Reduced ticket resolution time by 44 percent by optimizing troubleshooting workflows and enforcing structured SOPs.</li>
+                <li data-i18n="job1_p3">Installed, configured, and maintained hardware, security software, and business systems across multi-user environments.</li>
+                <li data-i18n="job1_p4">Diagnosed and resolved hardware, network, and software issues both on-site and remotely, minimizing downtime.</li>
+                <li data-i18n="job1_p5">Led and coordinated a support team, assigning tasks and improving operational efficiency through structured processes.</li>
+                <li data-i18n="job1_p6">Developed technical documentation and delivered user training, reducing recurring incidents and improving system usage.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-card" data-reveal>
+              <span class="node"></span>
+              <div class="job-top">
+                <div>
+                  <div class="job-title" data-i18n="job2_title">Junior E-Commerce Manager, Freelance</div>
+                  <div class="job-company">Leadeno Commerce</div>
+                </div>
+                <div class="job-meta" data-i18n="job2_meta">May 2025 to Present, Germany and USA, Remote</div>
+              </div>
+              <ul class="job-points">
+                <li data-i18n="job2_p1">Delivered zero-error order processing, product updates, and campaign deployment across more than 8 B2C online shops.</li>
+                <li data-i18n="job2_p2">Achieved 100 percent deployment accuracy through structured QA workflows, supplier communication, and order-status tracking across channels.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-card" data-reveal>
+              <span class="node"></span>
+              <div class="job-top">
+                <div>
+                  <div class="job-title" data-i18n="job3_title">Digital Analytics Specialist</div>
+                  <div class="job-company">Stage GmbH</div>
+                </div>
+                <div class="job-meta" data-i18n="job3_meta">March 2023 to September 2023, Hamburg, Germany</div>
+              </div>
+              <ul class="job-points">
+                <li data-i18n="job3_p1">Improved conversion rate by 15 percent through GA4 funnel analysis, heatmaps, and session recordings.</li>
+                <li data-i18n="job3_p2">Identified friction points across the customer journey and supported sales-driving improvements to product listings, navigation, and webshop presentation.</li>
+                <li data-i18n="job3_p3">Coordinated cross-channel campaign deployments with internal teams and external partners, strengthening stakeholder communication and execution discipline.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-card" data-reveal>
+              <span class="node"></span>
+              <div class="job-top">
+                <div>
+                  <div class="job-title" data-i18n="job4_title">Research Assistant, Data Analytics</div>
+                  <div class="job-company">Georg-August-Universität Göttingen</div>
+                </div>
+                <div class="job-meta" data-i18n="job4_meta">July 2017 to December 2018, Göttingen, Germany</div>
+              </div>
+              <ul class="job-points">
+                <li data-i18n="job4_p1">Built data analysis frameworks and structured documentation using Excel, Tableau, and Power BI.</li>
+                <li data-i18n="job4_p2">Established a disciplined, solution-oriented approach to data-driven process optimization and reporting.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="section-tag" data-i18n="edu_tag">Education</div>
+              <h2 data-i18n="edu_title">Education and professional certificate</h2>
+            </div>
+            <p class="section-subtext" data-i18n="edu_subtext">Academic foundation and certification path supporting technical growth, systems understanding, and analytical work.</p>
+          </div>
+
+          <div class="edu-grid">
+            <article class="education-card" data-reveal>
+              <div class="card-title" data-i18n="edu1_title">M.Sc. Sustainable International Agriculture</div>
+              <div class="period">2014 to 2019</div>
+              <div class="card-list">
+                <div data-i18n="edu1_school">Georg-August-Universität Göttingen and Universität Kassel</div>
+                <div data-i18n="edu1_note">Strong analytical training, research exposure, and structured academic problem solving.</div>
+              </div>
+            </article>
+            <article class="education-card" data-reveal>
+              <div class="card-title" data-i18n="edu2_title">IT Support Professional Certificate, Google</div>
+              <div class="period">2020</div>
+              <div class="card-list">
+                <div data-i18n="edu2_p1">Technical Support and Computer Networking</div>
+                <div data-i18n="edu2_p2">Operating Systems and IT Security</div>
+                <div data-i18n="edu2_p3">System Administration and IT Infrastructure Services</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="section-tag" data-i18n="contact_tag">Contact</div>
+              <h2 data-i18n="contact_title">Let’s connect</h2>
+            </div>
+            <p class="section-subtext" data-i18n="contact_subtext">Open to technical support, data center, infrastructure, operations, and analytically oriented roles across Germany and the wider DACH region.</p>
+          </div>
+
+          <div class="contact-grid">
+            <article class="contact-card" data-reveal>
+              <div class="card-title" data-i18n="contact_card1">Direct Contact</div>
+              <div class="contact-links">
+                <div class="contact-line"><span class="icon-wrap">☎</span><span><a href="tel:+4915257103933">+49 15257103933</a></span></div>
+                <div class="contact-line"><span class="icon-wrap">✉</span><span><a href="mailto:solastock@gmail.com">solastock@gmail.com</a></span></div>
+                <div class="contact-line"><span class="icon-wrap">⌖</span><span data-i18n="country">Germany</span></div>
+              </div>
+            </article>
+            <article class="contact-card" data-reveal>
+              <div class="card-title" data-i18n="contact_card2">Professional Positioning</div>
+              <div class="card-list">
+                <div data-i18n="position_1">Data Center Technician</div>
+                <div data-i18n="position_2">IT Support Specialist</div>
+                <div data-i18n="position_3">Digital Analyst</div>
+                <div data-i18n="position_4">Open to Relocation and Flexible Work Models</div>
+              </div>
+            </article>
+            <article class="contact-card" data-reveal>
+              <div class="card-title" data-i18n="contact_card3">Message</div>
+              <p class="market-note" data-i18n="contact_message">If your team values reliability, operational precision, technical curiosity, and clear communication, I would welcome the opportunity to contribute and grow within your environment.</p>
+              <div class="hero-cta" style="margin-top:18px;">
+                <a class="btn primary" href="mailto:solastock@gmail.com" data-hover>
+                  <span>✉</span>
+                  <span data-i18n="btn_write">Write to Me</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="footer" data-reveal>
+            <p data-i18n="footer_text">© 2026 Olusola Ogunsola. Bilingual portfolio website built for strong appeal across the German and DACH market.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        nav_about: 'About',
+        nav_skills: 'Skills',
+        nav_experience: 'Experience',
+        nav_education: 'Education',
+        nav_contact: 'Contact',
+        availability: 'Available from May 2026',
+        availability_2: 'Willing to Relocate and Flexible',
+        hero_eyebrow: 'Data Center Technician • IT Support • Digital Analytics',
+        hero_name_line1: 'Olusola',
+        hero_name_line2: 'Ogunsola',
+        hero_role: 'Data Center Technician, IT Support Specialist, and Digital Analyst with a structured, reliable, and operations-focused profile for the DACH market.',
+        hero_desc: 'Data-driven professional with strong analytics experience and growing specialization in data center operations, technical troubleshooting, infrastructure support, and process excellence. I bring hands-on exposure to server environments, networking fundamentals, Linux systems, structured documentation, and cross-functional support with a clear focus on operational reliability and high service quality.',
+        btn_contact: 'Contact Me',
+        btn_email: 'Send Email',
+        btn_write: 'Write to Me',
+        chip_relocate: 'Willing to Relocate',
+        chip_shift: 'Flexible for Shift Work',
+        chip_lang: 'English Native • German B1/B2',
+        stat_1: 'IT support tickets resolved within 24 hours',
+        stat_2: 'Faster ticket resolution through optimized workflows',
+        stat_3: 'Conversion improvement driven by analytics insight',
+        photo_badge_title: 'Structured. Reliable. Technically Curious.',
+        photo_badge_text: 'A professional profile designed to appeal to DACH employers seeking dependable infrastructure support, process discipline, and strong operational ownership.',
+        about_tag: 'Professional Profile',
+        about_title: 'A profile aligned with the DACH market',
+        about_subtext: 'Combining analytics discipline, technical support experience, infrastructure exposure, and documented process thinking for reliable operations and service delivery.',
+        summary_title: 'Professional Summary',
+        summary_text: 'Data-driven professional with a strong background in analytics and a growing specialization in data center operations. Skilled in troubleshooting technical systems, managing structured workflows, and ensuring operational accuracy. Bringing hands-on knowledge of server environments, networking fundamentals, Linux systems, and process documentation, with a proven ability to analyze data, optimize workflows, and support high-performance infrastructure standards.',
+        fit_1: 'Strong operational discipline, clear documentation habits, and quality-minded execution.',
+        fit_2: 'Experience across IT support, analytics, and multi-system coordination in structured environments.',
+        fit_3: 'Prepared for relocation, flexible work models, and shift-based technical operations.',
+        market_fit_title: 'Why this resonates in DACH',
+        market_fit_1: 'Clear focus on reliability, process compliance, and operational excellence.',
+        market_fit_2: 'Bilingual presentation for English-speaking and German-speaking recruiting contexts.',
+        market_fit_3: 'Evidence-based results with measurable support and analytics outcomes.',
+        market_fit_4: 'Professional tone suited for technical, logistics, infrastructure, and operations teams.',
+        market_note: 'This portfolio positions Olusola as a dependable, detail-oriented candidate who can contribute to structured technical operations while continuing to grow into data center and infrastructure-focused roles.',
+        info_contact_title: 'Contact',
+        info_lang_title: 'Languages',
+        info_availability_title: 'Availability',
+        country: 'Germany',
+        lang_en: 'English, Native/Fluent',
+        lang_de: 'German, B1/B2',
+        skills_tag: 'Capabilities',
+        skills_title: 'Technical skills, tools, and strengths',
+        skills_subtext: 'A practical blend of infrastructure basics, troubleshooting capability, systems exposure, documentation habits, and analytical thinking.',
+        skills_core_title: 'Technical Skills',
+        skill_1: 'Hardware and Infrastructure',
+        skill_2: 'Networking and Operating Systems',
+        skill_3: 'Troubleshooting and Support',
+        skill_4: 'Tools and Monitoring Systems',
+        skill_5: 'Process and Compliance',
+        skill_6: 'HTML and Python',
+        tools_title: 'Core Tools',
+        tool_hand: 'Hardware Tools Handling',
+        strengths_title: 'Core Strengths',
+        strength_1: 'Team Coordination',
+        strength_2: 'Clear Communication',
+        strength_3: 'Attention to Detail',
+        strength_4: 'Ability to Work Shifts',
+        strength_5: 'Process Documentation',
+        strength_6: 'Curious and Fast Learner',
+        cert_title: 'Certifications',
+        cert_1: 'IT Support Professional',
+        cert_2: 'Cisco Technician Support',
+        cert_3: 'Technical Support',
+        cert_4: 'Networking and Troubleshooting',
+        cert_5: 'Ticketing System, Jira and related tools',
+        cert_6: 'Google Cloud Cybersecurity',
+        cert_7: 'System Administration',
+        cert_8: 'Advanced Google Analytics',
+        exp_tag: 'Experience',
+        exp_title: 'Professional experience and proven results',
+        exp_subtext: 'Experience spanning IT support, analytics, digital operations, and structured coordination across remote and on-site contexts.',
+        job1_title: 'Audio-Visual Coordinator / IT Support Specialist',
+        job1_meta: 'May 2019 to Present, Germany and USA, Remote',
+        job1_p1: 'Resolved 90 percent of IT support tickets within 24 hours, ensuring strong system availability and user satisfaction.',
+        job1_p2: 'Reduced ticket resolution time by 44 percent by optimizing troubleshooting workflows and enforcing structured SOPs.',
+        job1_p3: 'Installed, configured, and maintained hardware, security software, and business systems across multi-user environments.',
+        job1_p4: 'Diagnosed and resolved hardware, network, and software issues both on-site and remotely, minimizing downtime.',
+        job1_p5: 'Led and coordinated a support team, assigning tasks and improving operational efficiency through structured processes.',
+        job1_p6: 'Developed technical documentation and delivered user training, reducing recurring incidents and improving system usage.',
+        job2_title: 'Junior E-Commerce Manager, Freelance',
+        job2_meta: 'May 2025 to Present, Germany and USA, Remote',
+        job2_p1: 'Delivered zero-error order processing, product updates, and campaign deployment across more than 8 B2C online shops.',
+        job2_p2: 'Achieved 100 percent deployment accuracy through structured QA workflows, supplier communication, and order-status tracking across channels.',
+        job3_title: 'Digital Analytics Specialist',
+        job3_meta: 'March 2023 to September 2023, Hamburg, Germany',
+        job3_p1: 'Improved conversion rate by 15 percent through GA4 funnel analysis, heatmaps, and session recordings.',
+        job3_p2: 'Identified friction points across the customer journey and supported sales-driving improvements to product listings, navigation, and webshop presentation.',
+        job3_p3: 'Coordinated cross-channel campaign deployments with internal teams and external partners, strengthening stakeholder communication and execution discipline.',
+        job4_title: 'Research Assistant, Data Analytics',
+        job4_meta: 'July 2017 to December 2018, Göttingen, Germany',
+        job4_p1: 'Built data analysis frameworks and structured documentation using Excel, Tableau, and Power BI.',
+        job4_p2: 'Established a disciplined, solution-oriented approach to data-driven process optimization and reporting.',
+        edu_tag: 'Education',
+        edu_title: 'Education and professional certificate',
+        edu_subtext: 'Academic foundation and certification path supporting technical growth, systems understanding, and analytical work.',
+        edu1_title: 'M.Sc. Sustainable International Agriculture',
+        edu1_school: 'Georg-August-Universität Göttingen and Universität Kassel',
+        edu1_note: 'Strong analytical training, research exposure, and structured academic problem solving.',
+        edu2_title: 'IT Support Professional Certificate, Google',
+        edu2_p1: 'Technical Support and Computer Networking',
+        edu2_p2: 'Operating Systems and IT Security',
+        edu2_p3: 'System Administration and IT Infrastructure Services',
+        contact_tag: 'Contact',
+        contact_title: 'Let’s connect',
+        contact_subtext: 'Open to technical support, data center, infrastructure, operations, and analytically oriented roles across Germany and the wider DACH region.',
+        contact_card1: 'Direct Contact',
+        contact_card2: 'Professional Positioning',
+        contact_card3: 'Message',
+        position_1: 'Data Center Technician',
+        position_2: 'IT Support Specialist',
+        position_3: 'Digital Analyst',
+        position_4: 'Open to Relocation and Flexible Work Models',
+        contact_message: 'If your team values reliability, operational precision, technical curiosity, and clear communication, I would welcome the opportunity to contribute and grow within your environment.',
+        footer_text: '© 2026 Olusola Ogunsola. Bilingual portfolio website built for strong appeal across the German and DACH market.'
+      },
+      de: {
+        nav_about: 'Über mich',
+        nav_skills: 'Kompetenzen',
+        nav_experience: 'Erfahrung',
+        nav_education: 'Ausbildung',
+        nav_contact: 'Kontakt',
+        availability: 'Verfügbar ab Mai 2026',
+        availability_2: 'Umzugsbereit und flexibel',
+        hero_eyebrow: 'Data Center Technician • IT Support • Digitale Analytik',
+        hero_name_line1: 'Olusola',
+        hero_name_line2: 'Ogunsola',
+        hero_role: 'Data Center Technician, IT Support Specialist und Digital Analyst mit strukturiertem, zuverlässigem und betriebsorientiertem Profil für den DACH-Markt.',
+        hero_desc: 'Datengetriebener Fachmann mit starker Erfahrung in der Analyse und wachsender Spezialisierung auf Data-Center-Betrieb, technisches Troubleshooting, Infrastruktur-Support und Prozessexzellenz. Ich bringe praktische Kenntnisse in Serverumgebungen, Netzwerkgrundlagen, Linux-Systemen, strukturierter Dokumentation und bereichsübergreifender Unterstützung mit, immer mit klarem Fokus auf operative Zuverlässigkeit und hohe Servicequalität.',
+        btn_contact: 'Kontakt aufnehmen',
+        btn_email: 'E-Mail senden',
+        btn_write: 'Jetzt schreiben',
+        chip_relocate: 'Umzugsbereit',
+        chip_shift: 'Flexibel für Schichtarbeit',
+        chip_lang: 'Englisch muttersprachlich • Deutsch B1/B2',
+        stat_1: 'IT-Support-Tickets innerhalb von 24 Stunden gelöst',
+        stat_2: 'Schnellere Ticketlösung durch optimierte Workflows',
+        stat_3: 'Konversionssteigerung durch analytische Erkenntnisse',
+        photo_badge_title: 'Strukturiert. Zuverlässig. Technisch neugierig.',
+        photo_badge_text: 'Ein professionelles Profil mit starker Wirkung für DACH-Arbeitgeber, die verlässlichen Infrastruktur-Support, Prozessdisziplin und Eigenverantwortung suchen.',
+        about_tag: 'Professionelles Profil',
+        about_title: 'Ein Profil mit starker Passung zum DACH-Markt',
+        about_subtext: 'Die Verbindung aus analytischer Disziplin, technischer Support-Erfahrung, Infrastrukturbezug und dokumentiertem Prozessdenken für zuverlässige Abläufe und Servicequalität.',
+        summary_title: 'Kurzprofil',
+        summary_text: 'Datengetriebener Fachmann mit starkem Hintergrund in der Analyse und wachsender Spezialisierung im Data-Center-Betrieb. Erfahren in der Fehleranalyse technischer Systeme, im Management strukturierter Abläufe und in der Sicherstellung operativer Genauigkeit. Praktische Kenntnisse in Serverumgebungen, Netzwerkgrundlagen, Linux-Systemen und Prozessdokumentation verbinden sich mit der Fähigkeit, Daten zu analysieren, Workflows zu optimieren und leistungsfähige Infrastrukturstandards zu unterstützen.',
+        fit_1: 'Hohe operative Disziplin, klare Dokumentationsgewohnheiten und qualitätsorientierte Umsetzung.',
+        fit_2: 'Erfahrung in IT-Support, Analyse und der Koordination mehrerer Systeme in strukturierten Umgebungen.',
+        fit_3: 'Vorbereitet auf Umzug, flexible Arbeitsmodelle und technische Schichtbetriebe.',
+        market_fit_title: 'Warum dieses Profil im DACH-Raum überzeugt',
+        market_fit_1: 'Klarer Fokus auf Zuverlässigkeit, Prozesskonformität und operative Exzellenz.',
+        market_fit_2: 'Zweisprachige Darstellung für englischsprachige und deutschsprachige Recruiting-Kontexte.',
+        market_fit_3: 'Messbare Ergebnisse im Support- und Analyseumfeld schaffen Vertrauen.',
+        market_fit_4: 'Professioneller Auftritt passend für Technik-, Logistik-, Infrastruktur- und Operations-Teams.',
+        market_note: 'Dieses Portfolio positioniert Olusola als verlässlichen, detailorientierten Kandidaten, der in strukturierten technischen Umgebungen echten Mehrwert liefern und sich weiter in Richtung Data Center und Infrastruktur entwickeln kann.',
+        info_contact_title: 'Kontakt',
+        info_lang_title: 'Sprachen',
+        info_availability_title: 'Verfügbarkeit',
+        country: 'Deutschland',
+        lang_en: 'Englisch, muttersprachlich/fließend',
+        lang_de: 'Deutsch, B1/B2',
+        skills_tag: 'Kompetenzen',
+        skills_title: 'Technische Fähigkeiten, Tools und Stärken',
+        skills_subtext: 'Eine praxisnahe Kombination aus Infrastruktur-Basiswissen, Troubleshooting, Systemerfahrung, Dokumentationsstärke und analytischem Denken.',
+        skills_core_title: 'Technische Fähigkeiten',
+        skill_1: 'Hardware und Infrastruktur',
+        skill_2: 'Netzwerke und Betriebssysteme',
+        skill_3: 'Troubleshooting und Support',
+        skill_4: 'Tools und Monitoring-Systeme',
+        skill_5: 'Prozesse und Compliance',
+        skill_6: 'HTML und Python',
+        tools_title: 'Kern-Tools',
+        tool_hand: 'Umgang mit Hardware-Tools',
+        strengths_title: 'Kernstärken',
+        strength_1: 'Teamkoordination',
+        strength_2: 'Klare Kommunikation',
+        strength_3: 'Liebe zum Detail',
+        strength_4: 'Bereitschaft zur Schichtarbeit',
+        strength_5: 'Prozessdokumentation',
+        strength_6: 'Neugierig und lernstark',
+        cert_title: 'Zertifikate',
+        cert_1: 'IT Support Professional',
+        cert_2: 'Cisco Technician Support',
+        cert_3: 'Technical Support',
+        cert_4: 'Networking and Troubleshooting',
+        cert_5: 'Ticketing-Systeme, Jira und verwandte Tools',
+        cert_6: 'Google Cloud Cybersecurity',
+        cert_7: 'System Administration',
+        cert_8: 'Advanced Google Analytics',
+        exp_tag: 'Berufserfahrung',
+        exp_title: 'Berufserfahrung und nachweisbare Ergebnisse',
+        exp_subtext: 'Erfahrung aus IT-Support, Analyse, digitalen Abläufen und strukturierter Koordination in Remote- und Vor-Ort-Kontexten.',
+        job1_title: 'Audio-Visual Coordinator / IT Support Specialist',
+        job1_meta: 'Mai 2019 bis heute, Deutschland und USA, Remote',
+        job1_p1: '90 Prozent der IT-Support-Tickets innerhalb von 24 Stunden gelöst und damit hohe Systemverfügbarkeit sowie Nutzerzufriedenheit sichergestellt.',
+        job1_p2: 'Ticketlösungszeit um 44 Prozent reduziert durch optimierte Troubleshooting-Workflows und strukturierte SOPs.',
+        job1_p3: 'Hardware, Sicherheitssoftware und Geschäftssysteme in Multi-User-Umgebungen installiert, konfiguriert und betreut.',
+        job1_p4: 'Hardware-, Netzwerk- und Softwareprobleme vor Ort und remote diagnostiziert und behoben, wodurch Ausfallzeiten minimiert wurden.',
+        job1_p5: 'Support-Team geführt und koordiniert, Aufgaben verteilt und operative Effizienz durch strukturierte Prozesse verbessert.',
+        job1_p6: 'Technische Dokumentation erstellt und Anwenderschulungen durchgeführt, wodurch wiederkehrende Vorfälle reduziert wurden.',
+        job2_title: 'Junior E-Commerce Manager, Freelance',
+        job2_meta: 'Mai 2025 bis heute, Deutschland und USA, Remote',
+        job2_p1: 'Fehlerfreie Bestellabwicklung, Produktaktualisierung und Kampagnenumsetzung über mehr als 8 B2C-Onlineshops hinweg sichergestellt.',
+        job2_p2: '100 Prozent Deployment-Genauigkeit durch strukturierte QA-Workflows, Lieferantenkommunikation und kanalübergreifendes Auftrags-Tracking erreicht.',
+        job3_title: 'Digital Analytics Specialist',
+        job3_meta: 'März 2023 bis September 2023, Hamburg, Deutschland',
+        job3_p1: 'Konversionsrate um 15 Prozent gesteigert durch GA4-Funnel-Analysen, Heatmaps und Session Recordings.',
+        job3_p2: 'Reibungspunkte entlang der Customer Journey identifiziert und umsatzfördernde Verbesserungen bei Produktlisten, Navigation und Webshop-Darstellung unterstützt.',
+        job3_p3: 'Cross-Channel-Kampagnen mit internen Teams und externen Partnern koordiniert und dadurch Stakeholder-Kommunikation und Umsetzungsdisziplin gestärkt.',
+        job4_title: 'Research Assistant, Data Analytics',
+        job4_meta: 'Juli 2017 bis Dezember 2018, Göttingen, Deutschland',
+        job4_p1: 'Datenanalyse-Frameworks und strukturierte Dokumentation mit Excel, Tableau und Power BI aufgebaut.',
+        job4_p2: 'Einen disziplinierten und lösungsorientierten Ansatz für datengetriebene Prozessoptimierung und Berichterstattung etabliert.',
+        edu_tag: 'Ausbildung',
+        edu_title: 'Ausbildung und berufliches Zertifikat',
+        edu_subtext: 'Akademische Grundlage und Zertifizierungspfad zur Unterstützung technischer Entwicklung, Systemverständnis und analytischer Arbeit.',
+        edu1_title: 'M.Sc. Sustainable International Agriculture',
+        edu1_school: 'Georg-August-Universität Göttingen und Universität Kassel',
+        edu1_note: 'Starke analytische Ausbildung, Forschungserfahrung und strukturierte akademische Problemlösung.',
+        edu2_title: 'IT Support Professional Certificate, Google',
+        edu2_p1: 'Technical Support und Computer Networking',
+        edu2_p2: 'Operating Systems und IT Security',
+        edu2_p3: 'System Administration und IT Infrastructure Services',
+        contact_tag: 'Kontakt',
+        contact_title: 'Lassen Sie uns sprechen',
+        contact_subtext: 'Offen für Rollen in technischem Support, Data Center, Infrastruktur, Operations und analytisch geprägten Bereichen in Deutschland und im gesamten DACH-Raum.',
+        contact_card1: 'Direkter Kontakt',
+        contact_card2: 'Berufliche Positionierung',
+        contact_card3: 'Botschaft',
+        position_1: 'Data Center Technician',
+        position_2: 'IT Support Specialist',
+        position_3: 'Digital Analyst',
+        position_4: 'Offen für Umzug und flexible Arbeitsmodelle',
+        contact_message: 'Wenn Ihr Team Zuverlässigkeit, operative Präzision, technische Neugier und klare Kommunikation schätzt, freue ich mich über die Möglichkeit, in Ihrem Umfeld mitzuwirken und weiter zu wachsen.',
+        footer_text: '© 2026 Olusola Ogunsola. Zweisprachiges Portfolio mit starker Ausrichtung auf den deutschen und DACH-Markt.'
+      }
+    };
+
+    const setLanguage = (lang) => {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.langBtn === lang);
+      });
+      localStorage.setItem('portfolio-lang', lang);
+    };
+
+    const savedLang = localStorage.getItem('portfolio-lang') || 'en';
+    setLanguage(savedLang);
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
+    });
+
+    const loader = document.getElementById('loader');
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        document.body.classList.remove('no-scroll');
+      }, 2000);
+    });
+
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorRing = document.querySelector('.cursor-ring');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+    });
+
+    const animateRing = () => {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      requestAnimationFrame(animateRing);
+    };
+    animateRing();
+
+    document.querySelectorAll('a, button, .btn, [data-hover]').forEach((el) => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('active'));
+    });
+
+    const revealElements = document.querySelectorAll('[data-reveal], .skill-row');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { threshold: 0.45 });
+    sections.forEach((s) => sectionObserver.observe(s));
+
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const colors = ['#6c63ff', '#ff4fd8', '#38d9ff', '#ffbe3d'];
+
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      createParticles();
+    };
+
+    const createParticles = () => {
+      const count = Math.min(140, Math.max(60, Math.floor(window.innerWidth / 12)));
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: Math.random() * 2.2 + 1,
+        color: colors[i % colors.length]
+      }));
+    };
+
+    const drawParticles = () => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+        if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = p.color;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(180, 195, 255, ${0.18 - dist / 900})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    };
+
+    resizeCanvas();
+    drawParticles();
+    window.addEventListener('resize', resizeCanvas);
+  </script>
+</body>
+</html>
